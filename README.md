@@ -35,20 +35,12 @@ This driver depends on the **generic EZGripper DDS interface** for hardware comm
 
 ## Installation
 
-### Install Generic Interface First
-
-```bash
-pip install git+https://github.com/SAKErobotics/ezgripper-dds-interface.git
-```
-
-### Install ROS2 Driver
-
 ```bash
 # Clone into your ROS2 workspace
 cd ~/ros2_ws/src
 git clone https://github.com/SAKErobotics/ezgripper_ros2_v2.git
 
-# Install dependencies
+# Install dependencies (automatically installs generic interface)
 rosdep install --from-paths src --ignore-src -r -y
 
 # Build

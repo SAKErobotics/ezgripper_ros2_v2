@@ -1,6 +1,14 @@
 # EZGripper ROS2 Driver
 
-Modern ROS2 driver for SAKE Robotics EZGripper.
+ROS2 driver for SAKE Robotics EZGripper.
+
+## Requirements
+
+- EZGripper with Protocol 2.0 servos
+- ROS2 Humble or newer
+- Python 3.8+
+
+**Need to upgrade servos?** See [Servo Upgrade Guide](SERVO_UPGRADE.md)
 
 ## Quick Start
 
@@ -97,7 +105,7 @@ ros2 service call /ezgripper_left/calibrate std_srvs/Empty
 
 ## Advanced Documentation
 
-- [Migration Guide](MIGRATION.md) - Upgrading from V1
+- [Servo Upgrade Guide](SERVO_UPGRADE.md) - Upgrade servos to Protocol 2.0
 - [Contributing](CONTRIBUTING.md) - Development guide
 - [Changelog](CHANGELOG.md) - Version history
 

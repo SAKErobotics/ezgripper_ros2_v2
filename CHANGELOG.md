@@ -9,11 +9,7 @@
 - Improved error handling
 - Simplified installation
 
-### Changes
-- Hardware upgraded to Protocol 2.0
-- Higher baudrate (1 Mbps)
-- Simpler topic names
-- Single YAML configuration
-
-### Migration
-- See [MIGRATION.md](MIGRATION.md) for upgrade guide
+### Requirements
+- Protocol 2.0 servos (see [Servo Upgrade Guide](SERVO_UPGRADE.md))
+- ROS2 Humble or newer
+- Python 3.8+

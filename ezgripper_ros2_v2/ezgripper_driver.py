@@ -17,7 +17,7 @@ from std_srvs.srv import Empty
 import threading
 import time
 
-from ezgripper_dds_interface.libezgripper import create_connection, create_gripper, load_config
+from ezgripper_dds_interface import create_connection, create_gripper, load_config
 
 
 class EZGripperDriver(Node):

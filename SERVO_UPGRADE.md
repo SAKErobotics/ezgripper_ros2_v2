@@ -1,61 +1,72 @@
 # Servo Protocol Upgrade Guide
 
-If your EZGripper servos are using Protocol 1.0, upgrade them to Protocol 2.0 for use with this driver.
+Upgrade your EZGripper servos from Protocol 1.0 to Protocol 2.0 for use with the latest EZGripper drivers.
 
-## Check Current Protocol
-
-Connect your EZGripper and check the current protocol:
-- Protocol 1.0: Older servos (RX series, old MX series)
-- Protocol 2.0: Modern servos (MX series, X series)
-
-## Upgrade Using Dynamixel Wizard
-
-### 1. Download Dynamixel Wizard
+## Download Dynamixel Wizard
 
 Download from: [Robotis e-Manual](https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/)
 
-### 2. Connect Servo
+## Upgrade Process
 
-- Connect EZGripper via USB
+### 1. Connect with Dynamixel Wizard
+
 - Open Dynamixel Wizard
-- Select the correct COM port
+- Set connection options:
+  - **Protocol**: 1 and 2
+  - **Ports**: All ports
+  - **Baud rates**: All baud rates
 - Click "Connect"
 
-### 3. Change Protocol
+### 2. Scan for Servos
 
-1. **Select your servo** from the list
-2. **Go to "Control Table"** tab
-3. **Find "Protocol Version"** (address 0)
-4. **Change value from 1 to 2**
-5. **Click "Save"** or "Write"
-6. **Reboot the servo** (disconnect/reconnect power)
+- Click "Scan" to find connected servos
+- Your EZGripper servos should appear in the list
 
-### 4. Verify
+### 3. Select Servo
 
-- Reconnect in Dynamixel Wizard
-- Check that Protocol Version shows 2
+- Click on the desired servo to select it
+- Note the current protocol version
+
+### 4. Use Recovery Function
+
+- Click the **Recovery** button on the banner
+- In the recovery dialog, select:
+  - **Series**: MX Series
+  - **Model**: MX-64(2.0)
+  - **Firmware**: V45
+- Follow the on-screen instructions to complete the recovery
+
+### 5. Verify Upgrade
+
+- After recovery completes, scan again
+- Verify the servo now shows Protocol 2.0
 - Test communication with ping
 
 ## Multiple Servos
 
-Repeat for each servo in your EZGripper:
+Repeat the recovery process for each servo in your EZGripper:
 - Single gripper: 1 servo
-- Dual gripper: 2 servos  
+- Dual gripper: 2 servos
 - Triple gripper: 3 servos
 
 ## Troubleshooting
 
-### Communication Error
+### Servo Not Found
 - Check USB connection
-- Verify correct COM port
-- Try different baud rate (default: 1 Mbps)
+- Verify EZGripper is powered
+- Try different USB port
 
-### Protocol Change Failed
-- Ensure servo is powered
-- Try rebooting servo
-- Check servo model supports Protocol 2.0
+### Recovery Fails
+- Ensure stable power supply during recovery
+- Try different USB cable
+- Check servo model matches MX-64
 
-### Need Help?
+### Communication Issues After Upgrade
+- Power cycle the servo
+- Reconnect in Dynamixel Wizard
+- Verify baud rate is set correctly
+
+## Need Help?
 
 - [Dynamixel Wizard Manual](https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/)
 - [SAKE Robotics Support](https://sakerobotics.com/)

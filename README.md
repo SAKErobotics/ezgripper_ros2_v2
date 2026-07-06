@@ -6,7 +6,7 @@ Modern ROS2 driver for SAKE Robotics EZGripper with improved hardware communicat
 
 - **Modern Hardware Interface**: Updated Dynamixel communication for better reliability
 - **Standard ROS2 Integration**: Native ROS2 topics, actions, and services
-- **Multi-Gripper Support**: Single, dual, and triple gripper configurations
+- **Multi-Gripper Support**: Run multiple independent gripper instances
 - **ROS2 Control Integration**: Compatible with ros2_control and MoveIt
 - **Improved Diagnostics**: Enhanced hardware monitoring and error reporting
 - **Simplified Installation**: Standard ROS2 package with minimal dependencies
@@ -49,17 +49,32 @@ ros2 launch ezgripper_ros2_v2 single_gripper.launch.py
 ros2 action send_goal /ezgripper/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.0, max_effort: 0.5}}"
 ```
 
-### Triple Gripper
+### Multiple Grippers
+
+For multiple grippers, launch independent instances:
 
 ```bash
-# Launch triple gripper driver
-ros2 launch ezgripper_ros2_v2 triple_gripper.launch.py
+# Launch left gripper
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=left servo_id:=1
 
-# Control individual grippers
+# Launch center gripper (in separate terminal)
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=center servo_id:=2
+
+# Launch right gripper (in separate terminal)
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=right servo_id:=3
+
+# Control each gripper independently
 ros2 action send_goal /ezgripper_left/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.0, max_effort: 0.5}}"
 ros2 action send_goal /ezgripper_center/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.0, max_effort: 0.5}}"
 ros2 action send_goal /ezgripper_right/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.0, max_effort: 0.5}}"
 ```
+
+**Benefits of Independent Instances:**
+- **Better Isolation**: Each gripper runs in its own process
+- **Fault Tolerance**: One gripper issue doesn't affect others
+- **Flexible Configuration**: Different settings per gripper
+- **Easier Debugging**: Clear separation of concerns
+- **Scalability**: Add/remove grippers without complex reconfiguration
 
 ## Configuration
 
@@ -75,20 +90,19 @@ ezgripper_driver:
     servo_ids: [1]  # Single gripper with servo ID 1
 ```
 
-### Multi-Gripper Configuration
+### Multiple Gripper Configuration
 
-For triple gripper setups:
+For multiple grippers, configure each instance independently:
 
-```yaml
-ezgripper_driver:
-  ros__parameters:
-    grippers:
-      left:
-        servo_ids: [1]
-      center:
-        servo_ids: [2]
-      right:
-        servo_ids: [3]
+```bash
+# Left gripper with servo ID 1
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=left servo_id:=1
+
+# Center gripper with servo ID 2
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=center servo_id:=2
+
+# Right gripper with servo ID 3
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=right servo_id:=3
 ```
 
 ## ROS2 Interface

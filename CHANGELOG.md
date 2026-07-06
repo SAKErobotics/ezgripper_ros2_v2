@@ -7,11 +7,11 @@ All notable changes to the EZGripper ROS2 V2 driver will be documented in this f
 ### Added
 - Modern ROS2 driver based on Protocol 2.0 hardware communication
 - Standard ROS2 interfaces (topics, actions, services)
-- Multi-gripper support (single, dual, triple configurations)
+- Multi-gripper support via independent single gripper instances
 - Improved diagnostics and error reporting
 - Simplified installation with minimal dependencies
 - Comprehensive migration guide from V1
-- Single and triple gripper launch files
+- Single gripper launch file with configurable side and servo ID
 - Hardware calibration service
 - Joint state publishing at configurable rates
 

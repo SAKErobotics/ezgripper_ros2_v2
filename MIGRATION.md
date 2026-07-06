@@ -146,6 +146,33 @@ ros2 topic echo /ezgripper_left/joint_states
 ros2 topic echo /diagnostics
 ```
 
+### Step 7: Multiple Gripper Setup (If Applicable)
+
+For multiple grippers, launch independent instances instead of using a single multi-gripper driver:
+
+**Old approach (single driver for multiple grippers):**
+```bash
+ros2 launch ezgripper_ros2 triple_gripper.launch.py
+```
+
+**New approach (independent instances):**
+```bash
+# Terminal 1: Left gripper
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=left servo_id:=1
+
+# Terminal 2: Center gripper
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=center servo_id:=2
+
+# Terminal 3: Right gripper
+ros2 launch ezgripper_ros2_v2 single_gripper.launch.py side:=right servo_id:=3
+```
+
+This approach provides:
+- Better isolation and fault tolerance
+- Independent gripper control
+- Flexible configuration per gripper
+- Easier debugging and maintenance
+
 ## Compatibility Notes
 
 ### Hardware Compatibility
@@ -163,6 +190,7 @@ ros2 topic echo /diagnostics
 - Action interface remains compatible (control_msgs/GripperCommand)
 - Joint names may need updating in URDF files
 - Baudrate default changed to 1 Mbps
+- Multi-gripper setup now uses independent instances instead of single driver
 
 ## Rollback Plan
 

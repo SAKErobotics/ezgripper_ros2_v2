@@ -26,7 +26,7 @@
   <depend>geometry_msgs</depend>
 
   <!-- Hardware dependency -->
-  <depend>dynamixel_sdk</depend>
+  <depend>ezgripper-dds-interface</depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

@@ -18,13 +18,6 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}/launch
 )
 
-# Install resource files
-install(FILES
-  resource/ezgripper_ros2_v2
-  resource/ezgripper_ros2_v2/dependencies
-  DESTINATION share/ament_index/resource_index/packages
-)
-
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   ament_lint_auto_find_test_dependencies()

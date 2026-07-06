@@ -2,6 +2,14 @@
 
 ROS2 driver for SAKE Robotics EZGripper.
 
+## Architecture
+
+This driver depends on the **generic EZGripper DDS interface** for hardware communication:
+
+- **Generic Interface**: https://github.com/SAKErobotics/ezgripper-dds-interface
+- **This Repository**: ROS2 wrapper for generic interface
+- **Purpose**: ROS2 integration with standard topics/actions
+
 ## Requirements
 
 - EZGripper with Protocol 2.0 servos
@@ -15,15 +23,17 @@ ROS2 driver for SAKE Robotics EZGripper.
 ### Installation
 
 ```bash
-# Clone into your ROS2 workspace
+# 1. Install generic EZGripper DDS interface
+pip install git+https://github.com/SAKErobotics/ezgripper-dds-interface.git
+
+# 2. Clone into your ROS2 workspace
 cd ~/ros2_ws/src
 git clone https://github.com/SAKErobotics/ezgripper_ros2_v2.git
 
-# Install dependencies
+# 3. Install dependencies
 rosdep install --from-paths src --ignore-src -r -y
-pip install dynamixel-sdk>=4.0.0
 
-# Build
+# 4. Build
 cd ~/ros2_ws
 colcon build --symlink-install
 source install/setup.bash

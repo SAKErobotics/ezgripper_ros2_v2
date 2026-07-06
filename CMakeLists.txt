@@ -18,12 +18,6 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}/launch
 )
 
-# Install config files
-install(DIRECTORY
-  config
-  DESTINATION share/${PROJECT_NAME}/config
-)
-
 # Install resource files
 install(FILES
   resource/ezgripper_ros2_v2

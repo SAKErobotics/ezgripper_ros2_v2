@@ -11,7 +11,6 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
-        ('share/' + package_name, ['config/ezgripper.yaml']),
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
         ('share/ament_index/resource_index/package_run_dependencies',
             ['resource/' + package_name + '/dependencies']),

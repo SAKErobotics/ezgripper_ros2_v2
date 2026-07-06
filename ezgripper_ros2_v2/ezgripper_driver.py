@@ -16,14 +16,8 @@ from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from std_srvs.srv import Empty
 import threading
 import time
-import sys
-import os
 
-# Add libezgripper to path
-libezgripper_path = os.path.join(os.path.dirname(__file__), 'libezgripper')
-sys.path.insert(0, libezgripper_path)
-
-from libezgripper import create_connection, create_gripper, load_config
+from ezgripper_ros2_v2.libezgripper import create_connection, create_gripper, load_config
 
 
 class EZGripperDriver(Node):

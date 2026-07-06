@@ -1,4 +1,4 @@
-from setuptools import setup
+from setuptools import setup, find_packages
 import os
 from glob import glob
 
@@ -7,7 +7,7 @@ package_name = 'ezgripper_ros2_v2'
 setup(
     name=package_name,
     version='2.0.0',
-    packages=[package_name],
+    packages=find_packages(exclude=['tests']),
     data_files=[
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
@@ -15,7 +15,7 @@ setup(
         ('share/ament_index/resource_index/package_run_dependencies',
             ['resource/' + package_name + '/dependencies']),
     ],
-    install_requires=['setuptools'],
+    install_requires=['setuptools', 'dynamixel-sdk>=4.0.0'],
     zip_safe=True,
     maintainer='SAKE Robotics',
     maintainer_email='support@sakerobotics.com',

@@ -2,6 +2,14 @@
 
 ROS2 driver for SAKE Robotics EZGripper. This driver provides standard ROS2 integration for EZGripper control.
 
+## ⚠️ Protocol 2.0 Required
+
+**Your EZGripper servos must be upgraded to Protocol 2.0 to use this driver.**
+
+**How to Check**: If your servos are using Protocol 1.0, this driver will not work.
+
+**How to Upgrade**: See [Servo Upgrade Guide](https://github.com/SAKErobotics/ezgripper-dds-interface/blob/main/SERVO_UPGRADE.md)
+
 ## Architecture
 
 This driver depends on the **generic EZGripper DDS interface** for hardware communication:
